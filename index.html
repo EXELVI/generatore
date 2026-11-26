@@ -6,9 +6,16 @@
     <title>Generatore di Numeri Casuali</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="A7GTu7v66SP0scbHDKSz_5dkVJHzYltRi1Nrv69Qnhs" />
-    <meta name='description' content='Un generatore di numeri casuali a lista'>
+    <meta name="description"
+        content="Genera liste di numeri casuali online in un intervallo personalizzato, escludendo numeri specifici e salvando le tue configurazioni.">
+    <link rel="canonical" href="https://exelvi.github.io/generatore/">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
     <meta property="og:title" content="Generatore di Numeri Casuali">
-    <meta property="og:description" content="Un generatore di numeri casuali a lista">
+    <meta property="og:description"
+        content="Genera liste di numeri casuali online in un intervallo personalizzato, escludendo numeri specifici e salvando le tue configurazioni.">
+    <meta property="og:image" content="https://exelvi.github.io/img/Screenshot_25-3-2024_12449_exelvi.github.io.jpeg">
+    <meta property="og:image:alt" content="Interfaccia del Generatore di Numeri Casuali">
     <meta property="og:url" content="https://exelvi.github.io/generatore/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="it_IT">
@@ -16,25 +23,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@exelvi1">
     <meta name="twitter:title" content="Generatore di Numeri Casuali">
-    <meta name="twitter:description" content="Un generatore di numeri casuali a lista">
-    <!-- Si, sia microsoft che google, perché no? -->
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DV3JLCYDTG"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'G-DV3JLCYDTG');
-    </script>
-    <!-- Clarity -->
-    <script type="text/javascript">
-        (function (c, l, a, r, i, t, y) {
-            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "kw5h4v8a6d");
-    </script>
+    <meta name="twitter:description"
+        content="Genera liste di numeri casuali online in un intervallo personalizzato, escludendo numeri specifici e salvando le tue configurazioni.">
+    <meta name="twitter:image" content="https://exelvi.github.io/img/Screenshot_25-3-2024_12449_exelvi.github.io.jpeg">
     <style>
         .app {
             font-family: 'Courier New', Courier, monospace;
@@ -49,7 +40,7 @@
             justify-content: center;
             z-index: 100;
             border-radius: 5px;
-            box-shadow: 6px 6px 6px 0 rgba(102, 126, 234, 0.3), -2px -2px 2px 0 rgba(118, 75, 162, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
         }
 
         .top-bar {
@@ -135,7 +126,7 @@
         integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
 </head>
 
-<body data-clarity-unmask="true">
+<body>
     <div class="app" id="wiki-window" style="display: none;">
         <div class="top-bar" id="top-bar" draggable="true">
             <div class="buttons">
@@ -168,7 +159,8 @@
         </button>
         <ul class="dropdown-menu mx-0 border-0 shadow w-220px" aria-labelledby="impostazioniDropdown">
             <li>
-                <a class="dropdown-item" href="https://exelvi.xyz/generatore"><i class="bi bi-box-arrow-in-up-right"></i> Prova la
+                <a class="dropdown-item" href="https://exelvi.xyz/generatore?fromOld=true"><i
+                        class="bi bi-box-arrow-in-up-right"></i> Prova la
                     nuova versione</a>
             <li>
                 <hr class="dropdown-divider">
@@ -200,6 +192,10 @@
                         style="transform: scale(0.7);" class="bi bi-box-arrow-up-right"></i></a>
             </li>
             <li>
+                <a class="dropdown-item d-flex gap-2 align-items-center" href="privacy.html"><i
+                        class="bi bi-shield-check"></i> Privacy</a>
+            </li>
+            <li>
                 <hr class="dropdown-divider">
             </li>
             <li>
@@ -209,7 +205,7 @@
         </ul>
     </div>
 
-    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" data-nosnippet>
         <div id="errorToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true"
             data-bs-autohide="false">
             <div class="toast-header">
@@ -223,7 +219,7 @@
                 Per favore apri un <a href="https://github.com/EXELVI/generatore/issues/new" target="_blank"
                     rel="noopener noreferrer">issue su Github</a> riportando i dati qua sotto:
 
-                <div class="container-fluid" data-clarity-unmask="true">
+                <div class="container-fluid">
                     <div class="row">
                         <div class="col">
                             <div class="codebox border p-3 mb-3">
@@ -241,18 +237,19 @@
     </div>
 
 
-    <div class="container-fluid" data-clarity-unmask="true">
+    <div class="container-fluid">
 
         <h1 class="text-center">Generatore di Numeri Casuali</h1>
 
         <div class="row justify-content-center">
             <div class="col-md-6">
-                <p class="text-danger" id="valueError" hidden><i class="bi bi-exclamation-circle-fill"></i> Inserisci
+                <p class="text-danger" id="valueError" hidden data-nosnippet><i
+                        class="bi bi-exclamation-circle-fill"></i> Inserisci
                     tutti
                     i valori</p>
                 <div id="quantitaNumeriDiv">
                     <label for="quantitaNumeri">Quantità di Numeri:</label>
-                    <div class="input-group" data-clarity-unmask="true">
+                    <div class="input-group">
                         <input type="number" id="quantitaNumeri" class="form-control" min="1" value="5">
                         <span class="input-group-text" onclick="document.getElementById('quantitaNumeri').focus()"><i
                                 class="bi bi-list-ol"></i></span>
@@ -261,8 +258,7 @@
                 <div id="minimoDiv">
                     <label for="minimo">Da:</label>
                     <div class="input-group">
-                        <input type="number" id="minimo" class="form-control" placeholder="Da" value="1"
-                            data-clarity-unmask="true">
+                        <input type="number" id="minimo" class="form-control" placeholder="Da" value="1">
                         <span class="input-group-text" onclick="document.getElementById('minimo').focus()"><i
                                 class="bi bi-arrow-bar-right"></i></span>
                     </div>
@@ -297,6 +293,7 @@
                 <ul id="numerini" class="list-group"></ul>
             </div>
         </div>
+
 
     </div>
 
@@ -395,7 +392,7 @@
                 <div class="modal-body p-5">
                     <h1 class="fw-bold mb-0">Cos'è nuovo?</h1>
                     <ul class="d-grid gap-4 my-5 list-unstyled small">
-                       <!-- <li class="d-flex gap-4">
+                        <!-- <li class="d-flex gap-4">
                             <i class="bi bi-book flex-shrink-0 text-primary" style="font-size: 2rem;"></i>
                             <div>
                                 <h4 class="fw-bold mb-0">
@@ -423,8 +420,8 @@
                                 </h4>
                                 <p class="mb-0">È stata rilasciata una nuova versione del generatore di numeri casuali.
                                     Clicca sul link nelle impostazioni per provarla!
-                                O premi <a href="https://exelvi.xyz/generatore">qui</a>.</p>
-                            </div>  
+                                    O premi <a href="https://exelvi.xyz/generatore">qui</a>.</p>
+                            </div>
                         </li>
                     </ul>
                     <button type="button" class="btn btn-lg btn-primary mt-5 w-100" data-bs-dismiss="modal">Va
@@ -434,8 +431,6 @@
         </div>
     </div>
 
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
         crossorigin="anonymous"></script>
@@ -447,7 +442,7 @@
     Github: https://github.com/EXELVI
     -->
 
-    <script> 
+    <script>
         function checkVuota(n) {
             return (n === undefined || n === null || n === "" || isNaN(n))
         }
@@ -635,7 +630,7 @@
             var nomeSalvataggio = salvataggio || document.getElementById('nomeSalvataggio').value;
             var nomeeeee = document.getElementById('nomeSalvataggio')
             if (!salvataggio && apriModal) {
-                $("#saveModal").modal("show")
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('saveModal')).show();
                 return document.getElementById('nomeSalvataggio').focus()
 
             }
@@ -706,11 +701,11 @@
                         localStorageData[key] = value;
                     }
                 }
-    
+
                 let storageToInclude = [
                     "settingsNew", "numeriEsclusiNew", "selectedSave", "tema", "numeriEsclusi", "version"
                 ]
-    
+
                 document.getElementById("code-content").innerText = JSON.stringify(Object.keys(localStorageData).filter((key) => storageToInclude.includes(key)).reduce((acc, k) => {
                     acc[k] = localStorageData[k];
                     return acc;
