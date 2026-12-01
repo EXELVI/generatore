@@ -101,10 +101,13 @@
         <h1 id="title">Trasferimento Dati in Corso</h1>
         <p id="message">Stiamo rilevando i tuoi dati salvati...</p>
         <div class="status" id="status">Inizializzazione...</div>
+        <div style="margin-top: 1.5rem; font-size: 0.8rem; opacity: 0.75;">
+            <a href="privacy.html" style="color: inherit; text-decoration: underline;">Informativa Privacy</a>
+        </div>
     </div>
 
     <script>
-        const NEW_GENERATOR_URL = 'https://exelvi.xyz/generatore';
+        const NEW_GENERATOR_URL = 'https://exelvi.xyz/it/generatore';
         const DELAY_BEFORE_REDIRECT = 2000; // 2s
 
         const container = document.getElementById('container');
@@ -181,11 +184,16 @@
 
                     updateStatus('Codifica dati per il trasferimento...');
 
-                    const encodedData = btoa(JSON.stringify(transferData));
+                    const jsonStr = JSON.stringify(transferData);
+                    const utf8Bytes = new TextEncoder().encode(jsonStr);
+                    let binary = '';
+                    utf8Bytes.forEach((b) => { binary += String.fromCharCode(b); });
+                    const encodedData = btoa(binary);
 
                     showSuccess(true);
 
-                    const targetUrl = `${NEW_GENERATOR_URL}?data-transfer=true&data-found=true&data=${encodeURIComponent(encodedData)}`;
+                    // Usa il fragment (#) invece della query (?) così i dati non vengono mai inviati al server/Cloudflare
+                    const targetUrl = `${NEW_GENERATOR_URL}#data-transfer=true&data-found=true&data=${encodeURIComponent(encodedData)}`;
 
                     setTimeout(() => {
                         window.location.href = targetUrl;
@@ -195,7 +203,7 @@
                     updateStatus('Nessun dato trovato...');
                     showSuccess(false);
 
-                    const targetUrl = `${NEW_GENERATOR_URL}?data-transfer=true&data-found=false`;
+                    const targetUrl = `${NEW_GENERATOR_URL}#data-transfer=true&data-found=false`;
                     
                     setTimeout(() => {
                         window.location.href = targetUrl;
