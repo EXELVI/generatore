@@ -512,6 +512,33 @@
                 document.getElementById("valueError").hidden = true;
             }
 
+            function secureRandomFloat() {
+                if (window.crypto && window.crypto.getRandomValues) {
+                    var buf = new Uint32Array(2);
+                    window.crypto.getRandomValues(buf);
+                    var mantissa = (buf[0] >>> 11) * 4294967296 + buf[1];
+                    return mantissa / 9007199254740992;
+                }
+                return Math.random();
+            }
+
+            function secureRandomInt(min, max) {
+                var range = max - min + 1;
+                if (range <= 1) return min;
+                if (window.crypto && window.crypto.getRandomValues && range <= 4294967296) {
+                    var maxUint32 = 4294967295;
+                    var limit = maxUint32 - ((maxUint32 + 1) % range);
+                    var buf = new Uint32Array(1);
+                    var value;
+                    do {
+                        window.crypto.getRandomValues(buf);
+                        value = buf[0];
+                    } while (value > limit);
+                    return min + (value % range);
+                }
+                return Math.floor(secureRandomFloat() * range) + min;
+            }
+
             var numeriGenerati = [];
 
             for (var i = 0; i < quantitaNumeri; i++) {
@@ -519,10 +546,10 @@
                 do {
                     if (cifreDecimali > 0) {
 
-                        numeroCasuale = formatNumber(((Math.random() * (maksim - minimo)) + (minimo)).toFixed(cifreDecimali)).toString()
+                        numeroCasuale = formatNumber(((secureRandomFloat() * (maksim - minimo)) + (minimo)).toFixed(cifreDecimali)).toString()
 
                     } else {
-                        numeroCasuale = Math.floor(Math.random() * (maksim - minimo + 1)) + minimo;
+                        numeroCasuale = secureRandomInt(minimo, maksim);
                     }
                 } while (numeriGenerati.includes(numeroCasuale) || numeriCattivi.includes(numeroCasuale));
 
